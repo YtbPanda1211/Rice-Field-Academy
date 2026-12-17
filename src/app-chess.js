@@ -707,7 +707,7 @@ function renderChessOnboarding(){
       <div class="ob-title">♟️ Chào mừng đến Rice Field Chess!</div>
       <div class="ob-sub">Học cờ vua theo phong cách <b>Lichess + Chess.com + LearningChess.net + Coddy Tech + Chesstempo + Chessable</b> – lộ trình 8 cấp từ <b>Newbie → Hacker</b>, puzzle chiến thuật, khai cuộc, tàn cuộc và đấu với máy.</div>
       <div class="ob-title" style="font-size:1.15rem">Bạn tên là gì?</div>
-      <input class="ob-input" id="obName" placeholder="Tên của bạn (vd: Minh)" value="${esc(d.name)}" maxlength="20" oninput="COB.data.name=this.value">
+      <input class="ob-input" id="obName" placeholder="Tên của bạn (Ví Dụ : Rice Field)" value="${esc(d.name)}" maxlength="20" oninput="COB.data.name=this.value">
       <div style="margin-top:16px;font-weight:800;color:var(--ink-2)">Chọn quân đồng hành:</div>
       <div class="ob-emoji-pick">${CHESS_AVATARS.map(a=>`<button class="${d.avatar===a?'sel':''}" onclick="COB.data.avatar='${a}';renderChessOnboarding()">${a}</button>`).join('')}</div>`;
   } else if (s===1){
