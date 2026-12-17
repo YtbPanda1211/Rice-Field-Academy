@@ -343,7 +343,7 @@ function renderOnboarding(){
       <div class="ob-title">👋 Chào mừng đến Rice Field English!</div>
       <div class="ob-sub">Học tiếng Anh theo cách thú vị nhất: <b>Duolingo + MochiVocab + BBC Learning English + British Council + VOA + Elllo + Parroto</b> – gói gọn trong một ứng dụng. Nghe, nói, đọc, viết, ngữ pháp – tất cả đều có!</div>
       <div class="ob-title" style="font-size:1.15rem">Bạn tên là gì?</div>
-      <input class="ob-input" id="obName" placeholder="Tên của bạn (vd: Minh)" value="${esc(d.name)}" maxlength="20" oninput="ONB.data.name=this.value">
+      <input class="ob-input" id="obName" placeholder="Tên của bạn (Ví Dụ : Rice Field)" value="${esc(d.name)}" maxlength="20" oninput="ONB.data.name=this.value">
       <div style="margin-top:16px;font-weight:800;color:var(--ink-2)">Chọn con vật đồng hành:</div>
       <div class="ob-emoji-pick">${AVATARS.map(a=>`<button class="${d.avatar===a?'sel':''}" onclick="ONB.data.avatar='${a}';renderOnboarding()">${a}</button>`).join('')}</div>
       <div class="ob-note">⏱️ Mất chưa đầy 1 phút để cá nhân hóa lộ trình của bạn. Bạn có thể thay đổi mọi thứ trong phần <b>Cài đặt</b> bất cứ lúc nào.</div>`;
