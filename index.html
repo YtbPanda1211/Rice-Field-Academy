@@ -3039,7 +3039,7 @@ function renderOnboarding(){
       <div class="ob-title">👋 Chào mừng đến Rice Field English!</div>
       <div class="ob-sub">Học tiếng Anh theo cách thú vị nhất: <b>Duolingo + MochiVocab + BBC Learning English + British Council + VOA + Elllo + Parroto</b> – gói gọn trong một ứng dụng. Nghe, nói, đọc, viết, ngữ pháp – tất cả đều có!</div>
       <div class="ob-title" style="font-size:1.15rem">Bạn tên là gì?</div>
-      <input class="ob-input" id="obName" placeholder="Tên của bạn (vd: Minh)" value="${esc(d.name)}" maxlength="20" oninput="ONB.data.name=this.value">
+      <input class="ob-input" id="obName" placeholder="Tên của bạn (Ví Dụ : Rice Field)" value="${esc(d.name)}" maxlength="20" oninput="ONB.data.name=this.value">
       <div style="margin-top:16px;font-weight:800;color:var(--ink-2)">Chọn con vật đồng hành:</div>
       <div class="ob-emoji-pick">${AVATARS.map(a=>`<button class="${d.avatar===a?'sel':''}" onclick="ONB.data.avatar='${a}';renderOnboarding()">${a}</button>`).join('')}</div>
       <div class="ob-note">⏱️ Mất chưa đầy 1 phút để cá nhân hóa lộ trình của bạn. Bạn có thể thay đổi mọi thứ trong phần <b>Cài đặt</b> bất cứ lúc nào.</div>`;
@@ -5520,7 +5520,7 @@ function renderChessOnboarding(){
       <div class="ob-title">♟️ Chào mừng đến Rice Field Chess!</div>
       <div class="ob-sub">Học cờ vua theo phong cách <b>Lichess + Chess.com + LearningChess.net + Coddy Tech + Chesstempo + Chessable</b> – lộ trình 8 cấp từ <b>Newbie → Hacker</b>, puzzle chiến thuật, khai cuộc, tàn cuộc và đấu với máy.</div>
       <div class="ob-title" style="font-size:1.15rem">Bạn tên là gì?</div>
-      <input class="ob-input" id="obName" placeholder="Tên của bạn (vd: Minh)" value="${esc(d.name)}" maxlength="20" oninput="COB.data.name=this.value">
+      <input class="ob-input" id="obName" placeholder="Tên của bạn (Ví Dụ : Rice Field)" value="${esc(d.name)}" maxlength="20" oninput="COB.data.name=this.value">
       <div style="margin-top:16px;font-weight:800;color:var(--ink-2)">Chọn quân đồng hành:</div>
       <div class="ob-emoji-pick">${CHESS_AVATARS.map(a=>`<button class="${d.avatar===a?'sel':''}" onclick="COB.data.avatar='${a}';renderChessOnboarding()">${a}</button>`).join('')}</div>`;
   } else if (s===1){
@@ -7453,5 +7453,5 @@ function updateTopbarHeartsOnly(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b2bd2c3dc008b4',t:'MTc5NzQ3NzA3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b2bd2c3dc008b4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
