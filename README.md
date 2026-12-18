@@ -63,6 +63,8 @@ Khi mở trang, bạn sẽ thấy **màn hình chọn khóa học**:
 
 ---
 
+- **Đấu máy – chọn quân:** ba lựa chọn ♔ Trắng / ♚ Đen / 🎲 **Ngẫu nhiên**; ở chế độ ngẫu nhiên máy tung đồng xu **mỗi ván mới** (50/50) và nút 🎲 sáng rõ là đang chọn. Quân của bạn luôn nằm phía dưới, quân máy phía trên; khi bạn cầm Đen máy sẽ tự đi nước đầu.
+
 ## ⚙️ Cá nhân hoá (mỗi môn riêng)
 - **Trình độ hiện tại** (English: A1–C2 · Chess: Newbie–Hacker)
 - **Mục tiêu** (giao tiếp / đi làm / IELTS / TOEIC · chơi vui / thắng bạn bè / tăng Elo / làm chủ)
