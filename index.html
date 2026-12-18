@@ -6218,7 +6218,7 @@ function drHint(){
 /* ============================================================
    VIEW: PLAY (đấu máy)
    ============================================================ */
-const GM = { st:null, side:'w', level:3, moves:[], over:false, thinking:false };
+const GM = { st:null, side:'w', sideMode:'w', level:3, moves:[], over:false, thinking:false };
 VIEWS2.play = function(root){
   const c = CH();
   root.innerHTML = `
@@ -6233,9 +6233,10 @@ VIEWS2.play = function(root){
           <div class="muted" style="font-weight:800;margin-bottom:6px">Độ mạnh của máy</div>
           <div class="seg" style="flex-wrap:wrap">${[1,2,3,4,5,6,7,8].map(n=>`<button class="${GM.level===n?'active':''}" onclick="GM.level=${n};chessGo('play',{force:true})">Lv ${n}</button>`).join('')}</div>
           <div class="muted" style="font-weight:800;margin:12px 0 6px">Bạn cầm quân</div>
-          <div class="seg"><button class="${GM.side==='w'?'active':''}" onclick="GM.side='w';chessGo('play',{force:true})">♔ Trắng</button>
-            <button class="${GM.side==='b'?'active':''}" onclick="GM.side='b';chessGo('play',{force:true})">♚ Đen</button>
-            <button onclick="GM.side = Math.random()<0.5?'w':'b';chessGo('play',{force:true})">🎲 Ngẫu nhiên</button></div>
+          <div class="seg"><button class="${GM.sideMode==='w'?'active':''}" onclick="GM.sideMode='w';chessGo('play',{force:true})">♔ Trắng</button>
+            <button class="${GM.sideMode==='b'?'active':''}" onclick="GM.sideMode='b';chessGo('play',{force:true})">♚ Đen</button>
+            <button class="${GM.sideMode==='random'?'active':''}" onclick="GM.sideMode='random';chessGo('play',{force:true})">🎲 Ngẫu nhiên</button></div>
+          <div class="muted" style="font-weight:800;font-size:.82rem;margin-top:8px">${GM.sideMode==='random' ? '🎲 Mỗi ván máy sẽ chọn ngẫu nhiên quân Trắng hoặc Đen cho bạn (công bằng 50/50), quân của bạn luôn nằm phía dưới.' : '♟️ Quân của bạn luôn nằm ở phía dưới bàn cờ, quân máy ở phía trên.'}</div>
         </div>
         <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="startGame()">▶ Bắt đầu ván mới</button>
       </div>
@@ -6252,6 +6253,8 @@ VIEWS2.play = function(root){
   if (!GM.st) GM.st = CE.parseFen(CE.START);
 };
 function startGame(){
+  // 'Ngẫu nhiên' được quyết định mỗi khi bắt đầu ván mới
+  GM.side = (GM.sideMode === 'random') ? (Math.random() < 0.5 ? 'w' : 'b') : GM.sideMode;
   GM.st = CE.parseFen(CE.START); GM.moves = []; GM.over = false; GM.thinking = false;
   legalOverlay(`
     <div class="lesson-top">
@@ -6272,7 +6275,7 @@ function startGame(){
       <div id="gmFb"></div>
     </div>`);
   bdMount($('#gmBoard'), GM.st, { orient: GM.side, onMove:(mv)=>gmMove(mv) });
-  if (GM.side === 'b') setTimeout(()=>gmEngine(), 400);
+  if (GM.st.turn !== GM.side) setTimeout(()=>gmEngineTurn(), 400);
 }
 function gmRenderMoves(){
   const box = $('#gmMoves');
@@ -6286,6 +6289,11 @@ function gmMove(mv){
   GM.st = CE.apply(GM.st, mv);
   BD.st = GM.st; BD.last = {from:mv.from, to:mv.to}; bdRender(); gmRenderMoves();
   if (gmCheckEnd()) return;
+  gmEngineTurn();
+}
+/* Máy đi một nước (dùng cho cả lượt đầu khi bạn cầm Đen) */
+function gmEngineTurn(){
+  if (GM.over || GM.thinking || !GM.st) return;
   GM.thinking = true;
   const st1 = $('#gmStatus'); if (st1) st1.textContent = '🤖 Máy đang tính…';
   setTimeout(()=>{
@@ -7507,5 +7515,5 @@ function updateTopbarHeartsOnly(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ba9bc7ad002416',t:'MTc5NzU1OTU4OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ba9bc7ad002416',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6baf011cb2c069f',t:'MTc5NzU2MzA0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6baf011cb2c069f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
