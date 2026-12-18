@@ -83,6 +83,19 @@ Toàn bộ giao diện tuân theo quy tắc: **chữ sáng → nền tối, ch�
 
 ---
 
+## 🩹 Kiểm tra & sửa lỗi nội dung (bài học tiếng Anh)
+Đã quét tự động toàn bộ **64 bài học / 654 câu hỏi** (16 unit × 4 bài) và sửa:
+- **Bài tập trống đề:** 51 câu "Điền từ còn thiếu" ở bài Ngữ pháp & Kiểm tra chặng bị mất câu ví dụ (chỉ hiện ô trống) → nay tách đúng `before / after` quanh chỗ trống và hiện gợi ý trong ngoặc.
+- **Sai từ vựng khi chia động từ:** câu ví dụ dùng dạng chia (drinks, visited, arrives, customers') nhưng đáp án chỉ nhận từ gốc → gõ đúng vẫn bị tính sai. Nay nhận **cả dạng chia lẫn từ gốc**, bỏ qua hoa/thường và dấu câu cuối.
+- **Ký tự rỗng:** thẻ giới thiệu ngữ pháp hiện cặp ngoặc kép rỗng `“”` + nút "Nghe ví dụ" không có nội dung → ẩn khi không có câu ví dụ.
+- **Hiển thị:** ô điền từ chiếm cả dòng (câu bị vỡ thành 3 dòng) → nay là ô nền inline, câu chảy liền mạch; dấu câu đặt sát chỗ trống (`Good [___], teacher!`).
+- **Hướng dẫn gây nhiễu:** câu "Sắp xếp câu" ghi nghĩa của *một từ* trong khi đáp án là *cả câu* → sửa thành “Ghép các từ thành câu hoàn chỉnh có chứa ‘từ’ (nghĩa)”.
+- **Chống hồi quy:** `RL.start()` tự loại mọi câu thiếu đề / thiếu đáp án / đáp án ngoài danh sách lựa chọn, nên không thể lọt bài trống ra người học.
+- **Robustness:** thêm `levelObj()` – trình độ lưu sai trong localStorage không còn làm trắng trang Học/Thống kê.
+- **Kiểm thử:** 654/654 câu trả lời đúng đều được chấm **đúng**, 3 loại bài (Từ vựng – Ngữ pháp – Kiểm tra chặng) hoàn thành 100% qua giao diện thật, không lỗi JS; 160/160 câu điền từ nhận cả từ gốc và dạng chia.
+
+---
+
 ## 🗂 Cấu trúc thư mục
 - `index.html` – **bản hoàn chỉnh duy nhất** (mở file này là chạy)
 - `src/` – mã nguồn tách nhỏ + `build.py` gộp thành `index.html`
