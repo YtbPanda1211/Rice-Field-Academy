@@ -311,7 +311,9 @@ h1,h2,h3{margin:0}
 .blank-line{font-size:1.5rem; font-weight:900; line-height:2.1}
 .blank-input{
   border:none; border-bottom:3px solid var(--blue); background:var(--blue-l); font-weight:900; font-size:1.25rem;
-  text-align:center; min-width:120px; padding:2px 8px; border-radius:8px 8px 0 0; outline:none; color:var(--blue-d);
+  text-align:center; width:auto; min-width:110px; max-width:min(200px, 55vw); padding:2px 8px;
+  border-radius:8px 8px 0 0; outline:none; color:var(--blue-d); display:inline-block; vertical-align:baseline;
+  field-sizing:content;
 }
 .blank-input.correct{border-color:var(--green); background:var(--green-l); color:var(--green-d)}
 .blank-input.wrong{border-color:var(--red); background:var(--red-l); color:var(--red-d)}
@@ -777,6 +779,12 @@ button{color:inherit}
 .node-num,.ach-desc,.cl-kicker,.cc-kicker,.dc-title small{color:var(--ink-3)}
 .muted{color:var(--ink-2)}
 .recall-box,.cl-concept{background:var(--bg-2)}
+/* --- chữ xanh/tím trên nền nhạt: dùng bản đậm hơn --- */
+.btn-ghost{color:var(--blue-ink)}
+.speak-btn{color:var(--blue-ink)}
+.word-ipa{color:var(--purple-ink)}
+.cl-fb .fb-sol .ok,.fb-sol .ok{color:var(--green-ink)}
+.cc-now{color:var(--green-ink)}
 
 </style>
 </head>
@@ -3029,6 +3037,7 @@ const PLACEMENT = [
   {q:"Only after years of practice ___ master the accent.", opts:["she did","did she","she","was she"], a:1},
   {q:"___ the draft, she sent it to the editor.", opts:["Having finished","Finished","Being finish","To finish"], a:0}
 ];
+function levelObj(id){ return LEVELS[id] || LEVELS[LEVEL_ORDER[0]]; }
 function renderOnboarding(){
   const ob = $('#onboard'); ob.classList.add('show');
   const s = ONB.step, d = ONB.data;
@@ -3065,7 +3074,7 @@ function renderOnboarding(){
       <div class="ob-sub">Đây là số "nút bài học" trên lộ trình bạn muốn hoàn thành mỗi ngày.</div>
       ${[[1,'1 bài / ngày','Khởi động nhẹ'],[2,'2 bài / ngày','Nhịp độ ổn định'],[3,'3 bài / ngày','Rất phổ biến 🔥'],[4,'4 bài / ngày','Quyết tâm cao'],[5,'5 bài / ngày','Thử thách bản thân']].map(([n,t,sub])=>`<button class="ob-opt ${d.lessons===n?'sel':''}" onclick="ONB.data.lessons=${n};renderOnboarding()"><span class="ob-ico">${n}</span><span class="ob-t">${t}<small>${sub}</small></span></button>`).join('')}`;
   } else {
-    const L = LEVELS[d.level];
+    const L = levelObj(d.level);
     const g = GOALS.find(x=>x.id===d.goal) || GOALS[0];
     body = `
       <div class="ob-title">Mọi thứ đã sẵn sàng! 🎉</div>
@@ -3098,7 +3107,7 @@ function startPlacement(){
     if (qi >= PLACEMENT.length){
       let lv = 'A1';
       if (score >= 10) lv='C2'; else if (score >= 8) lv='C1'; else if (score >= 6) lv='B2'; else if (score >= 4) lv='B1'; else if (score >= 2) lv='A2';
-      openModal(`<h2>📝 Kết quả xếp lớp</h2><div class="center" style="margin:14px 0"><div class="big-score" style="font-size:2.6rem">${score}/${PLACEMENT.length}</div><div style="font-weight:800;font-size:1.1rem">Trình độ đề xuất: <span style="color:var(--green)">${LEVELS[lv].name}</span></div><div class="muted" style="font-weight:700">${LEVELS[lv].vi}</div></div>
+      openModal(`<h2>📝 Kết quả xếp lớp</h2><div class="center" style="margin:14px 0"><div class="big-score" style="font-size:2.6rem">${score}/${PLACEMENT.length}</div><div style="font-weight:800;font-size:1.1rem">Trình độ đề xuất: <span style="color:var(--green-ink)">${levelObj(lv).name}</span></div><div class="muted" style="font-weight:700">${levelObj(lv).vi}</div></div>
       <button class="btn btn-primary btn-block" onclick="closeModal();ONB.data.level='${lv}';renderOnboarding()">Áp dụng trình độ ${lv}</button>`);
       return;
     }
@@ -3253,7 +3262,7 @@ VIEWS.learn = function(root){
         ${LEVEL_ORDER.map(lv=>{ const p = levelProgress(lv); const cur = lv===state.profile.level; const done = p.done>=p.total;
           return `<div class="cefr-node ${done?'done':''} ${cur&&!done?'cur':''}"><b>${LEVELS[lv].icon} ${lv}</b><small>${done?'Hoàn thành ✓':(p.done+'/'+p.total+' bài')}</small></div>`; }).join('')}
       </div>
-      <div class="muted" style="font-size:.82rem;font-weight:700;margin-top:10px">${LEVELS[state.profile.level].vi}<br>🎯 Chuẩn đầu ra ${state.profile.level}: IELTS ${LEVELS[state.profile.level].ielts} · TOEIC ${LEVELS[state.profile.level].toeic}</div>
+      <div class="muted" style="font-size:.82rem;font-weight:700;margin-top:10px">${levelObj(state.profile.level).vi}<br>🎯 Chuẩn đầu ra ${state.profile.level}: IELTS ${LEVELS[state.profile.level].ielts} · TOEIC ${LEVELS[state.profile.level].toeic}</div>
     </div>
   </div>
 
@@ -3264,7 +3273,7 @@ VIEWS.learn = function(root){
   <div class="progress" style="margin-bottom:22px"><i style="width:${ov.pct}%"></i></div>
   ${groups.map(g=>{
     const u = g.unit;
-    const lvColor = LEVELS[u.level].color;
+    const lvColor = levelObj(u.level).color;
     return `<div class="unit-block">
       <div class="unit-head" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color,-22)})">
         <div><div class="uh-t">${esc(u.title)}</div><div class="uh-s">${u.level} · ${esc(u.desc)}</div></div>
@@ -3409,6 +3418,17 @@ const RL = {
   speakResult:null, requeued:{}, xpEarned:0, timerId:null,
 
   start(cfg){
+    // Bỏ mọi câu hỏi thiếu đề/thiếu đáp án – tránh bài học trống
+    const okQ = q => {
+      if (!q) return false;
+      if (q.type==='fill') return !!(String(q.before||'').trim() || String(q.after||'').trim());
+      if (q.type==='mcq' || q.type==='listen-mcq') return Array.isArray(q.opts) && q.opts.length>1 && q.a>=0 && q.a<q.opts.length;
+      if (q.type==='wordbank') return !!(q.sentence||'').trim();
+      if (q.type==='match') return Array.isArray(q.pairs) && q.pairs.length>0;
+      if (q.type==='speak') return !!(q.say||'').trim();
+      return true;
+    };
+    cfg.questions = (cfg.questions||[]).filter(okQ);
     this.cfg = cfg;
     this.queue = cfg.questions.map((q,i)=>({q, id:i}));
     this.total = this.queue.length;
@@ -3480,9 +3500,9 @@ const RL = {
           <button class="speak-btn" onclick="speak(${this._js(q.w)})">🔊 Nghe</button>
           <button class="speak-btn slow" onclick="speak(${this._js(q.w)}, {rate:0.6})">🐢 Chậm</button>
         </div>
-        <div class="reading-passage" style="font-weight:700">“${esc(q.en)}”
+        ${q.en ? `<div class="reading-passage" style="font-weight:700">“${esc(q.en)}”
           <div><button class="btn btn-ghost btn-sm" onclick="speak(${this._js(q.en)})">🔊 Nghe ví dụ</button></div>
-        </div>`;
+        </div>` : ''}`;
       return;
     }
     if (q.type === 'mcq'){
@@ -3535,7 +3555,7 @@ const RL = {
         <div class="ls-prompt" style="font-size:1.15rem">${esc(q.q || 'Điền từ còn thiếu vào chỗ trống')}</div>
         ${q.say ? `<div class="row" style="margin-bottom:8px"><button class="speak-btn" onclick="speak(${this._js(q.say)})">🔊 Nghe câu</button></div>` : ''}
         <div class="reading-passage" style="font-size:1.2rem;font-weight:800;line-height:2.2">
-          ${q.before ? esc(q.before)+' ' : ''}<input class="blank-input" id="rlFillIn" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="RL.fillInput()">${q.after ? ' '+esc(q.after) : ''}
+          ${q.before ? esc(q.before)+' ' : ''}<input class="blank-input" id="rlFillIn" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="RL.fillInput()">${q.after ? (PUNCT_START.test(q.after) ? esc(q.after) : ' '+esc(q.after)) : ''}
         </div>
         ${q.hint ? `<div class="muted" style="font-weight:800;margin-top:10px">💡 Gợi ý: ${esc(q.hint)}</div>` : ''}`;
       setTimeout(()=>{ const inp = $('#rlFillIn'); if (inp) inp.focus(); }, 60);
@@ -3735,7 +3755,8 @@ const RL = {
       $$('#rlOpts .option').forEach((el,i)=>{ el.disabled = true; if (i===q.a) el.classList.add('correct'); else if (i===this.sel) el.classList.add('wrong'); });
       this.answered = true; this.countAnswer(ok);
       const sol = ok ? '' : `Đáp án đúng: <span class="ok">${esc(q.opts[q.a])}</span>`;
-      this.showFb(ok, sol, q.ex || '');
+      this.showFb(ok, sol, q.ex ? esc(q.ex) : '');
+      // (ex được escape đúng 1 lần)
       this.mainAfter();
     }
     else if (q.type === 'wordbank'){
@@ -3749,8 +3770,9 @@ const RL = {
     else if (q.type === 'fill'){
       const inp = $('#rlFillIn'); if (!inp) return;
       const val = inp.value.trim();
-      const accepts = [q.a, ...(q.alt||[])].map(x=>normLoose(x));
-      const ok = accepts.includes(normLoose(val)) && val.length>0;
+      const clean = s => normLoose(s).replace(/[.,!?;:]+$/,'').trim();
+      const accepts = [q.a, ...(q.alt||[])].map(clean);
+      const ok = accepts.includes(clean(val)) && val.length>0;
       inp.classList.add(ok?'correct':'wrong'); inp.disabled = true;
       this.answered = true; this.countAnswer(ok);
       const sol = ok ? '' : `Đáp án đúng: <span class="ok">${esc(q.a)}</span>`;
@@ -3882,6 +3904,37 @@ function addWordToSrs(unitId, w){
   }
 }
 
+
+/* ---------- CLOZE HELPERS ---------- */
+const PUNCT_START = /^[.,!?;:)\]]/;
+/* Tách câu có chỗ trống "___" thành before / after (+ gợi ý trong ngoặc) */
+function splitCloze(text){
+  const t = String(text||'');
+  const m = t.match(/_{2,}|\u2026{1,}|\s\.\.\.\s/);
+  if (!m) return null;
+  const i = t.indexOf(m[0]);
+  let before = t.slice(0, i).trim();
+  let after  = t.slice(i + m[0].length).trim();
+  let hint = '';
+  // "I ___ Lan. (be)" -> after = "Lan.", hint = "be"
+  const hm = after.match(/^(.*?)\s*\(([^)]{1,40})\)\s*$/);
+  if (hm && /[A-Za-zÀ-ỹ]/.test(hm[2])) { after = hm[1].trim(); hint = hm[2].trim(); }
+  return {before, after, hint};
+}
+/* Biến câu ví dụ của từ vựng thành bài điền từ, nhận cả dạng chia (s/es/ed/ing) */
+function vocabCloze(word){
+  const re = new RegExp('\\b(' + String(word.w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '(?:s|es|ies|ed|ied|ing|d)?)\\b','i');
+  const m = String(word.en||'').match(re);
+  if (!m) return null;
+  let hit = m[1], i = m.index;
+  let after  = word.en.slice(i + hit.length).trim();
+  // "our customers' feedback" -> giữ dấu sở hữu trong đáp án
+  if (after.startsWith("'") || after.startsWith('\u2019')) { hit += "'"; after = after.slice(1).trim(); }
+  const before = word.en.slice(0, i).trim();
+  const alt = hit.toLowerCase() === String(word.w).toLowerCase() ? [] : [word.w];
+  return {before, after, a: hit, alt, hint: word.vi};
+}
+
 function buildVocabLesson(unit, part){
   const words = unit.words.slice(part[0], part[1]);
   const qs = [];
@@ -3905,37 +3958,34 @@ function buildVocabLesson(unit, part){
     if (type==='w2v'){
       const dis = makeDistractors(w, unit.words, 3);
       const opts = shuffle([w.vi, ...dis.map(d=>d.vi)]);
-      quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), say:w.w, ex: escapeHtml(w.en), skill:'vocab'});
+      quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), say:w.w, ex: w.en, skill:'vocab'});
     } else if (type==='v2w'){
       const dis = makeDistractors(w, unit.words, 3);
       const opts = shuffle([w.w, ...dis.map(d=>d.w)]);
-      quiz.push({type:'mcq', q:`Từ nào có nghĩa “${w.vi}”?`, opts, a: opts.indexOf(w.w), ex: escapeHtml(w.en), skill:'vocab'});
+      quiz.push({type:'mcq', q:`Từ nào có nghĩa “${w.vi}”?`, opts, a: opts.indexOf(w.w), ex: w.en, skill:'vocab'});
     } else if (type==='listen'){
       const dis = makeDistractors(w, unit.words, 3);
       const opts = shuffle([w.w, ...dis.map(d=>d.w)]);
       quiz.push({type:'listen-mcq', say:w.w, q:'Nghe và chọn từ bạn vừa nghe', opts, a: opts.indexOf(w.w), ex:`${w.w} – ${w.vi}`});
     } else if (type==='fill'){
       const ex = w.en;
-      const re = new RegExp(w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'i');
-      if (re.test(ex) && w.w.split(' ').length <= 2){
-        const idx = ex.search(re);
-        const before = ex.slice(0, idx).trim();
-        const after = ex.slice(idx + ex.match(re)[0].length).trim();
-        quiz.push({type:'fill', q:'Điền từ còn thiếu vào câu:', before, after, a: w.w, hint: w.vi, say: ex, ex: escapeHtml(ex)});
+      const cz = (w.w.split(' ').length <= 2) ? vocabCloze(w) : null;
+      if (cz && (cz.before || cz.after)){
+        quiz.push({type:'fill', q:'Điền từ còn thiếu vào câu:', before: cz.before, after: cz.after, a: cz.a, alt: cz.alt, hint: w.vi, say: ex, ex: ex});
       } else {
         const dis = makeDistractors(w, unit.words, 3);
         const opts = shuffle([w.vi, ...dis.map(d=>d.vi)]);
-        quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), ex: escapeHtml(w.en)});
+        quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), ex: w.en});
       }
     } else if (type==='wordbank'){
       const sent = w.en.replace(/[.!?]+$/,'');
-      quiz.push({type:'wordbank', sentence: sent, hint:`Sắp xếp câu: “${w.vi}”`, extra: ['not','very'], ex: escapeHtml(w.en)});
+      quiz.push({type:'wordbank', sentence: sent, hint:`Ghép các từ thành câu hoàn chỉnh có chứa “${w.w}” (${w.vi})`, extra: ['not','very'], ex: w.en});
     } else if (type==='speak'){
       quiz.push({type:'speak', say: w.en, vi: w.vi});
     } else {
       const dis = makeDistractors(w, unit.words, 3);
       const opts = shuffle([w.vi, ...dis.map(d=>d.vi)]);
-      quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), say:w.w, ex: escapeHtml(w.en)});
+      quiz.push({type:'mcq', q:`“${w.w}” có nghĩa là gì?`, opts, a: opts.indexOf(w.vi), say:w.w, ex: w.en});
     }
   });
   return [...qs, ...shuffle(quiz)];
@@ -3949,7 +3999,10 @@ function buildGrammarLesson(unit){
   const theory = g.points.map(pt=>`<div style="margin-bottom:12px"><b style="font-size:1.05rem">📌 ${esc(pt.h)}</b>${pt.p.map(x=>`<p style="margin:6px 0;font-weight:600">• ${x}</p>`).join('')}${pt.ex.map(e=>`<div class="grammar-ex ${e.k}">${e.k==='good'?'✅':'❌'} ${esc(e.t)}</div>`).join('')}</div>`).join('');
   const grammarQuiz = g.quiz.map(q=>{
     if (q.t==='mcq') return {type:'mcq', q:q.q, opts:q.opts, a:q.a, ex:q.ex};
-    if (q.t==='fill') return {type:'fill', q:'Điền từ còn thiếu:', before:'', after:'', a:q.a, alt:q.alt||[], hint:'', ex:q.ex};
+    if (q.t==='fill'){
+      const cz = splitCloze(q.q) || {before:'', after:'', hint:''};
+      return {type:'fill', q:'Điền từ còn thiếu vào câu:', before:cz.before, after:cz.after, a:q.a, alt:q.alt||[], hint:cz.hint, ex:q.ex};
+    }
     if (q.t==='wordbank'){ return {type:'wordbank', sentence:q.a, hint:'Dịch: “'+q.q.replace(/^Dịch[^:]*:\s*/,'').replace(/^'/,'').replace(/'$/,'')+'”', extra:q.extra||[]}; }
     if (q.t==='match') return {type:'match', pairs:q.pairs};
     if (q.t==='speak') return {type:'speak', say:q.say, vi:q.vi};
@@ -3988,16 +4041,17 @@ function buildChestLesson(unit){
     } else if (kind===1){
       const dis = makeDistractors(w, unit.words, 3);
       const opts = shuffle([w.vi, ...dis.map(d=>d.vi)]);
-      qs.push({type:'mcq', q:`“${w.w}” nghĩa là gì?`, opts, a:opts.indexOf(w.vi), ex: escapeHtml(w.en)});
+      qs.push({type:'mcq', q:`“${w.w}” nghĩa là gì?`, opts, a:opts.indexOf(w.vi), ex: w.en});
     } else {
       const sent = w.en.replace(/[.!?]+$/,'');
-      qs.push({type:'wordbank', sentence: sent, hint:`Xếp câu: “${w.vi}”`, extra:['never','really'], ex: escapeHtml(w.en)});
+      qs.push({type:'wordbank', sentence: sent, hint:`Ghép các từ thành câu hoàn chỉnh có chứa “${w.w}” (${w.vi})`, extra:['never','really'], ex: w.en});
     }
   });
   // grammar questions (mcq/fill only)
   const gq = unit.grammar.quiz.filter(q=>q.t==='mcq'||q.t==='fill').map(q=>{
     if (q.t==='mcq') return {type:'mcq', q:q.q, opts:q.opts, a:q.a, ex:q.ex};
-    return {type:'fill', q:'Điền từ còn thiếu:', before:'', after:'', a:q.a, alt:q.alt||[], ex:q.ex};
+    const cz = splitCloze(q.q) || {before:'', after:'', hint:''};
+    return {type:'fill', q:'Điền từ còn thiếu vào câu:', before:cz.before, after:cz.after, a:q.a, alt:q.alt||[], hint:cz.hint, ex:q.ex};
   });
   qs.push(...shuffle(gq).slice(0, Math.min(3, gq.length)));
   // one speak
@@ -7345,7 +7399,7 @@ VIEWS.stats = function(root){
       <div style="font-size:3.4rem">${state.profile.avatar||'🦉'}</div>
       <div style="flex:1;min-width:200px">
         <div style="font-size:1.4rem;font-weight:900">${esc(state.profile.name||'Học viên')}</div>
-        <div class="muted" style="font-weight:800">${LEVELS[state.profile.level].icon} ${LEVELS[state.profile.level].name} · 🔥 Chuỗi ${state.streak} ngày</div>
+        <div class="muted" style="font-weight:800">${levelObj(state.profile.level).icon} ${levelObj(state.profile.level).name} · 🔥 Chuỗi ${state.streak} ngày</div>
       </div>
       <div class="row"><span class="chip xp">⚡ ${fmtNum(state.xp)} XP</span><span class="chip gems">💎 ${state.gems}</span></div>
     </div>
@@ -7453,5 +7507,5 @@ function updateTopbarHeartsOnly(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b2bd2c3dc008b4',t:'MTc5NzQ3NzA3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b2bd2c3dc008b4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ba9bc7ad002416',t:'MTc5NzU1OTU4OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ba9bc7ad002416',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
